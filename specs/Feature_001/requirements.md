@@ -189,4 +189,3 @@ Todas las preguntas que quedaron abiertas en la versión 0.3 se resolvieron en `
 | ¿Qué ocurre si se responde a un comentario que ya no existe? | Se rechaza con mensaje (F-RES-001 CA-6). Decisión técnica **D-02**. |
 | ¿Cómo se genera y muestra la fecha de creación? | La genera el sistema (RN-007) y se muestra como `dd/mm/aaaa hh:mm` (F-COM-002 CA-4). Decisión técnica **D-08**. |
 | ¿Dónde se valida? | Siempre en el servidor; el cliente solo ayuda. Decisión técnica **D-02**. |
-</document_content>

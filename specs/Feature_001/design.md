@@ -2,7 +2,7 @@
 
 **Alumno:** Martin Dominguez
 **Versión del documento:** 0.2
-**requirements.md de referencia:** requisitos/requirements.md (v0.4)
+**requirements.md de referencia:** specs/Feature_001/requirements.md (v0.4)
 **Stack Tecnológico Asignado:** PHP 8.2, MySQL (mysqli) y Vanilla JavaScript (JS nativo)
 
 ---
@@ -119,7 +119,7 @@ La comunicación es siempre síncrona y en una sola dirección: el lector intera
 - **Contexto:** Un refresco tras enviar un formulario puede duplicar el comentario, y no hay sesiones para guardar mensajes.
 - **Decisión:**
   - Formularios HTML estándar con `method="post"`. Sin `fetch` en v1.
-  - **Éxito:** respuesta `303` hacia `index.php#comentario-{id}`. No hay mensaje de éxito: el elemento nuevo aparecido en el listado es la confirmación (F-COM-001 CA-1).
+  - **Éxito:** respuesta `303` hacia `index.php#comentario-{id}` al crear un comentario, o hacia `index.php#respuesta-{id}` al crear una respuesta (el ancla apunta siempre al elemento recién creado). No hay mensaje de éxito: el elemento nuevo aparecido en el listado es la confirmación (F-COM-001 CA-1).
   - **Error:** el mismo handler vuelve a dibujar la página con código `422` (o `404`), muestra el mensaje junto al formulario y conserva lo que el usuario había escrito. No se usan sesiones.
   - **Duplicados:** el patrón PRG evita el reenvío al refrescar; opcionalmente `app.js` deshabilita el botón al enviar.
   - La aplicación debe seguir funcionando con JavaScript desactivado.
@@ -212,4 +212,3 @@ Todas las dudas anteriores quedaron resueltas:
 | (de requirements §8) ¿Dónde se valida? | En el servidor; el cliente solo ayuda (D-02). |
 
 Si durante el desarrollo aparece una duda nueva, se agrega a esta sección como **pendiente** y el agente debe detenerse a consultar (ver `AGENTS.md` §4).
-</document_content>

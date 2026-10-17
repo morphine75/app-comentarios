@@ -11,11 +11,11 @@
 
 | Orden | Archivo | Qué define | Identificadores |
 |---|---|---|---|
-| 1 | `requirements.md` | **QUÉ**: entidades, reglas, features, mensajes | RN-001..008 · F-COM-001, F-COM-002, F-RES-001 · CA-n |
-| 2 | `design.md` | **CÓMO**: decisiones, tablas, módulos, flujo | D-01..D-09 |
+| 1 | `specs/Feature_001/requirements.md` | **QUÉ**: entidades, reglas, features, mensajes | RN-001..008 · F-COM-001, F-COM-002, F-RES-001 · CA-n |
+| 2 | `specs/Feature_001/design.md` | **CÓMO**: decisiones, tablas, módulos, flujo | D-01..D-09 |
 | 3 | `AGENTS.md` | **QUIÉN** y en qué orden construye | Agentes 1..3 |
 
-Flujo: `requirements → design → AGENTS → código`.
+Flujo: `requirements → design → AGENTS → código`. En el resto de este documento, `requirements.md` y `design.md` se refieren a los archivos de `specs/Feature_001/`.
 
 **Regla de conflicto:** si dos documentos se contradicen, prevalece el de menor número de orden. Si la contradicción afecta al código, el agente **se detiene y pregunta** antes de asumir.
 
@@ -114,7 +114,7 @@ El agente debe parar y consultar al usuario si:
 | No hay forma de responder a una respuesta (UI ni servidor) | RN-004 · F-RES-001 CA-4 |
 | La fecha la pone MySQL y la del cliente se ignora | RN-007 · D-08 |
 | Comentarios DESC, respuestas ASC, con desempate por `id` | D-05 · F-COM-002 CA-1, CA-3 |
-| Éxito → `303` a `index.php#comentario-{id}`; error → `422`/`404` sin redirigir | D-09 |
+| Éxito → `303` a `index.php#comentario-{id}` (comentarios) o `index.php#respuesta-{id}` (respuestas); error → `422`/`404` sin redirigir | D-09 |
 | No hay `articulo_id`, sesiones, Composer ni frameworks | D-07 · §1 |
 
 ---
@@ -123,11 +123,10 @@ El agente debe parar y consultar al usuario si:
 > Copia y pega esto al iniciar tu chat con el agente:
 
 ```text
-Actúa como los agentes definidos en AGENTS.md. Lee en orden requirements.md,
-design.md y AGENTS.md. Confírmame en pocas líneas qué entendiste del sistema
+Actúa como los agentes definidos en AGENTS.md. Lee en orden specs/Feature_001/requirements.md,
+specs/Feature_001/design.md y AGENTS.md. Confírmame en pocas líneas qué entendiste del sistema
 (reglas RN-001 a RN-008, decisiones D-01 a D-09) y señala cualquier
 contradicción o laguna nueva que encuentres. Si no hay ninguna, ejecuta
 únicamente el Paso A: genera sql/schema.sql y espera mi aprobación antes de
 continuar con el Paso B.
 ```
-</document_content>
