@@ -1,7 +1,7 @@
 # requirements.md — App de Comentarios
 
 - **Nombre del proyecto:** App de Comentarios
-- **Versión del documento:** 0.4
+- **Versión del documento:** 0.5 (atributos alineados con el esquema real del proyecto: `comments` / `replies`)
 - **Estado:** LISTO PARA REVISIÓN
 - **Semana:** 3 — SDD I (Spec First)
 - **Stack Tecnológico Obligatorio:** PHP 8.2, MySQL y Vanilla JavaScript (JS nativo, sin frameworks)
@@ -9,7 +9,7 @@
 > **Nota:** este es el documento de especificación (el QUÉ).
 > NO escribas aquí código, arquitectura compleja ni decisiones de infraestructura detalladas (eso corresponde a `design.md`). Las tecnologías listadas arriba actúan estrictamente como una restricción de entorno para el proyecto.
 
-> **Convención de nombres:** los atributos de las entidades se escriben en `snake_case` y son los mismos nombres que se usan en `design.md` y en la base de datos.
+> **Convención de nombres:** los atributos de las entidades se escriben en `snake_case` y en inglés, y son los mismos nombres que se usan en `design.md`, en la base de datos y en las claves JSON de la API. Los textos visibles al usuario se mantienen en español (§7).
 
 ---
 
@@ -36,18 +36,18 @@ Está pensada para un uso general de escala mínima que replica el caso de uso r
 
 ## 3. Entidades del dominio
 
-### Comentario
+### Comentario (`comments`)
 - `id` — identificador único
-- `autor` — nombre visible (2 a 50 caracteres)
-- `contenido` — texto de 3 a 500 caracteres
-- `fecha_creacion` — fecha y hora de creación (generada por el sistema)
+- `author` — nombre visible del autor (2 a 50 caracteres)
+- `content` — texto de 3 a 500 caracteres
+- `created_at` — fecha y hora de creación (generada por el sistema)
 
-### Respuesta
+### Respuesta (`replies`)
 - `id` — identificador único
-- `comentario_padre_id` — identificador del comentario al que responde
-- `autor` — nombre visible (2 a 50 caracteres)
-- `contenido` — texto de 3 a 500 caracteres
-- `fecha_creacion` — fecha y hora de creación (generada por el sistema)
+- `comment_id` — identificador del comentario al que responde
+- `author` — nombre visible del autor (2 a 50 caracteres)
+- `content` — texto de 3 a 500 caracteres
+- `created_at` — fecha y hora de creación (generada por el sistema)
 
 ### Relaciones
 - Un Comentario puede tener cero o muchas Respuestas.
@@ -189,4 +189,6 @@ Todas las preguntas que quedaron abiertas en la versión 0.3 se resolvieron en `
 | ¿Qué ocurre si se responde a un comentario que ya no existe? | Se rechaza con mensaje (F-RES-001 CA-6). Decisión técnica **D-02**. |
 | ¿Cómo se genera y muestra la fecha de creación? | La genera el sistema (RN-007) y se muestra como `dd/mm/aaaa hh:mm` (F-COM-002 CA-4). Decisión técnica **D-08**. |
 | ¿Dónde se valida? | Siempre en el servidor; el cliente solo ayuda. Decisión técnica **D-02**. |
+
+> **Nota v0.5:** las reglas de negocio, criterios de aceptación y mensajes no cambiaron. El código heredado de la Semana 1 (`api/comments.php`) todavía no cumple F-COM-001 CA-2 a CA-5 ni F-COM-002 CA-2 a CA-4; la brecha está registrada en `design.md` §5.
 </document_content>
