@@ -1,5 +1,6 @@
 const API_URL = 'api/comments.php';
 const REPLY_API_URL = 'api/replies.php';
+const GENERIC_ERROR = 'No se pudo completar la operación. Intentá de nuevo más tarde';
 
 document.addEventListener('DOMContentLoaded', () => {
     loadComments();
@@ -12,13 +13,12 @@ function setupForm() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        clearFormMessage(form);
+
         const author = document.getElementById('author').value.trim();
         const content = document.getElementById('content').value.trim();
-
-        if (!author || !content) {
-            showFormMessage(form, 'Por favor completá todos los campos', 'error');
-            return;
-        }
 
         try {
             const response = await fetch(API_URL, {
@@ -31,13 +31,14 @@ function setupForm() {
 
             if (data.success) {
                 form.reset();
-                showFormMessage(form, 'Comentario publicado correctamente', 'success');
-                loadComments();
+                await loadComments();
             } else {
-                showFormMessage(form, data.error || 'Error al publicar', 'error');
+                showFormMessage(form, data.error || GENERIC_ERROR, 'error');
             }
         } catch (error) {
-            showFormMessage(form, 'Error de conexión', 'error');
+            showFormMessage(form, GENERIC_ERROR, 'error');
+        } finally {
+            button.disabled = false;
         }
     });
 }
@@ -76,10 +77,10 @@ function setupReplyHandlers() {
                 form.reset();
                 await loadComments();
             } else {
-                showFormMessage(form, data.error || 'Error de conexión', 'error');
+                showFormMessage(form, data.error || GENERIC_ERROR, 'error');
             }
         } catch (error) {
-            showFormMessage(form, 'Error de conexión', 'error');
+            showFormMessage(form, GENERIC_ERROR, 'error');
         } finally {
             button.disabled = false;
         }
@@ -118,10 +119,10 @@ async function loadComments() {
             `).join('');
         } else {
             document.getElementById('commentCount').textContent = '(0)';
-            container.innerHTML = '<p class="empty-state">No hay comentarios todavía. ¡Sé el primero en comentar!</p>';
+            container.innerHTML = '<p class="empty-state">Aún no hay comentarios</p>';
         }
     } catch (error) {
-        container.innerHTML = '<p class="error-message">Error al cargar comentarios</p>';
+        container.innerHTML = `<p class="error-message">${GENERIC_ERROR}</p>`;
     }
 }
 
@@ -163,16 +164,23 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-function showFormMessage(form, text, type) {
+function clearFormMessage(form) {
     const existing = form.querySelector('.form-message');
     if (existing) {
         existing.remove();
     }
+}
+
+function showFormMessage(form, text, type) {
+    clearFormMessage(form);
 
     const msg = document.createElement('div');
     msg.className = `form-message ${type === 'error' ? 'error-message' : 'success-message'}`;
     msg.textContent = text;
 
     form.insertBefore(msg, form.firstChild);
-    setTimeout(() => msg.remove(), 3000);
+
+    if (type !== 'error') {
+        setTimeout(() => msg.remove(), 3000);
+    }
 }
