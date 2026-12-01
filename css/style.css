@@ -149,6 +149,7 @@ h2 {
 .comment-content {
     color: var(--text);
     line-height: 1.6;
+    white-space: pre-line;
 }
 
 .loading {
@@ -203,4 +204,49 @@ footer {
     border-radius: var(--radius);
     margin-bottom: 16px;
     font-size: 0.9rem;
+}
+
+.replies {
+    margin-top: 12px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+}
+
+.reply-card {
+    background: #F9FAFB;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.reply-form {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+}
+
+.reply-form .form-group {
+    margin-bottom: 10px;
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #F3EDFF;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

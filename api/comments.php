@@ -37,9 +37,28 @@ switch ($method) {
 }
 
 function getComments($pdo) {
-    $stmt = $pdo->query("SELECT id, author, content, created_at FROM comments ORDER BY created_at DESC");
-    $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    echo json_encode(['success' => true, 'comments' => $comments]);
+    try {
+        $comments = $pdo->query("SELECT id, author, content, created_at FROM comments ORDER BY created_at DESC, id DESC")
+            ->fetchAll(PDO::FETCH_ASSOC);
+
+        $repliesByComment = [];
+        if (!empty($comments)) {
+            $stmt = $pdo->query("SELECT id, comment_id, author, content, created_at FROM replies ORDER BY created_at ASC, id ASC");
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $reply) {
+                $repliesByComment[$reply['comment_id']][] = $reply;
+            }
+        }
+
+        foreach ($comments as &$comment) {
+            $comment['replies'] = $repliesByComment[$comment['id']] ?? [];
+        }
+        unset($comment);
+
+        echo json_encode(['success' => true, 'comments' => $comments]);
+    } catch (PDOException $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => 'Error de conexión a la base de datos']);
+    }
 }
 
 function createComment($pdo) {

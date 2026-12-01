@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "comentarios_mysql": {
+        "type": "local",
+        "command": ["npx", "-y", "--prefer-offline", "@benborla29/mcp-server-mysql@2.0.9"],
+        "protocol": "legacy",
+        "environment": {
+          "MYSQL_HOST": "127.0.0.1",
+          "MYSQL_PORT": "3306",
+          "MYSQL_DB": "app_comentarios",
+          // Literal a propósito: si quedara vacío, el servidor usaría root.
+          "MYSQL_USER": "oc_comentarios_ro",
+          "MYSQL_PASS": "{file:.mysql_pass}",
+          "ALLOW_INSERT_OPERATION": "false",
+          "ALLOW_UPDATE_OPERATION": "false",
+          "ALLOW_DELETE_OPERATION": "false",
+          "ALLOW_DDL_OPERATION": "false"
+        }
+      }
+    }
+  }
+}
