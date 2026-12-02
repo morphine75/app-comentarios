@@ -5,6 +5,7 @@ header('Access-Control-Allow-Methods: GET, POST, DELETE');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/validation.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -63,26 +64,39 @@ function getComments($pdo) {
 
 function createComment($pdo) {
     $input = json_decode(file_get_contents('php://input'), true);
-    
-    if (empty($input['author']) || empty($input['content'])) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'Nombre y contenido son requeridos']);
+    if (!is_array($input)) {
+        $input = [];
+    }
+
+    $author = normalizeText($input['author'] ?? '');
+    $content = normalizeText($input['content'] ?? '');
+
+    $error = validateAuthor($author);
+
+    if ($error === null) {
+        $error = validateContent(
+            $content,
+            'El comentario no puede estar vacío',
+            'El comentario debe tener al menos 3 caracteres',
+            'El comentario no puede superar los 500 caracteres'
+        );
+    }
+
+    if ($error !== null) {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'error' => $error]);
         return;
     }
-    
-    $author = trim($input['author']);
-    $content = trim($input['content']);
-    
-    if (strlen($author) > 100 || strlen($content) > 1000) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'Datos exceden el límite permitido']);
-        return;
+
+    try {
+        $stmt = $pdo->prepare("INSERT INTO comments (author, content, created_at) VALUES (?, ?, NOW())");
+        $stmt->execute([$author, $content]);
+
+        echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
+    } catch (PDOException $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => 'No se pudo completar la operación. Intentá de nuevo más tarde']);
     }
-    
-    $stmt = $pdo->prepare("INSERT INTO comments (author, content, created_at) VALUES (?, ?, NOW())");
-    $stmt->execute([$author, $content]);
-    
-    echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
 }
 
 function deleteComment($pdo) {

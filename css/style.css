@@ -246,6 +246,7 @@ footer {
     background: #F3EDFF;
 }
 
+.btn-primary:disabled,
 .btn-secondary:disabled {
     opacity: 0.6;
     cursor: not-allowed;
